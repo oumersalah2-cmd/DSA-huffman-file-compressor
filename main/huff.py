@@ -1,4 +1,4 @@
-"""Compress and restore files using the HUF1 archive format."""
+  Compress and restore files using the HUF1 archive format.
 import argparse
 from pathlib import Path
 from tempfile import NamedTemporaryFile
@@ -25,8 +25,8 @@ def build_tree(counts):
         right = nodes.pop(0)
         parent = Node(None, left.weight + right.weight, left, right)
 
-        # The other nodes are still sorted. Only the parent needs a position.
-        i = 0
+        
+       i = 0
         while i < len(nodes) and order(nodes[i]) < order(parent):
             i += 1
         nodes.insert(i, parent)
