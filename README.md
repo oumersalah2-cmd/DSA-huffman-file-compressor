@@ -11,16 +11,16 @@ Addis Ababa University · Data Structures and Algorithms
 
 This Python program compresses one file into a HUF1 archive and restores it using only the archive. It uses the standard library and implements the tree, code generation, bit packing and decoding directly.
 
-[Read the project report and test results](Report.pdf)
+[Read the project report and test results](doc/Report.pdf)
 
 ## Run on Linux
 
-Extract the ZIP and open a terminal inside the extracted Huffman-file-compressor folder. Use Python 3.9 or later. No build or package installation is required.
+Run these commands from the repository root. Use Python 3.9 or later. No build or package installation is required.
 
 ```bash
 printf 'BANANA' > notes.txt
-python3 huff.py compress notes.txt notes.huf
-python3 huff.py decompress notes.huf restored.txt
+python3 main/huff.py compress notes.txt notes.huf
+python3 main/huff.py decompress notes.huf restored.txt
 cmp notes.txt restored.txt && echo "Exact match"
 od -An -tx1 notes.huf
 ```
@@ -30,7 +30,7 @@ The six input bytes produce a 24-byte archive ending in `9b 00`. Use distinct in
 ## Run all nine tests
 
 ```bash
-python3 check.py
+python3 main/check.py
 ```
 
 The script generates temporary files, compares entire archives with expected bytes, checks the printed statistics and runs the decoder in a fresh process after removing the input. A failure produces a nonzero exit code.
