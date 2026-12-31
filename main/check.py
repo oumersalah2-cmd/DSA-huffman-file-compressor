@@ -7,7 +7,7 @@ import sys
 banana = b"HUF1\n3\n65 3\n66 1\n78 2\n" + bytes.fromhex("9B 00")
 alphabet = bytes(range(256))
 table = b"".join(b"%d 1\n" % i for i in alphabet)
-# Eight 9-bit words form one 9-byte block with no padding.
+
 block = int("100110110" * 8, 2).to_bytes(9, "big")
 cases = {
     "empty": (b"", b"HUF1\n0\n"),
@@ -20,6 +20,7 @@ cases = {
 broken = {"signature": b"X"+banana[1:], "missing": banana.replace(b"66 1\n", b""),
           "short": banana[:-1]}
 
+broken["zero_frequency"] = b"HUF1\n1\n65 0\n"
 
 def invoke(action, src, dst, invalid=False):
     command = [sys.executable, Path(__file__).with_name("huff.py").resolve(), action, src, dst]
